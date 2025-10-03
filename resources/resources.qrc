@@ -1,0 +1,12 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+<qresource>
+    <file>images/bchi.png</file>
+    <file>images/brush.png</file>
+    <file>images/buck.png</file>
+    <file>images/tay.png</file>
+    <file>images/undo.png</file>
+    <file>images/undo2.png</file>
+    <file>images/AHI.png</file>
+</qresource>
+</RCC>

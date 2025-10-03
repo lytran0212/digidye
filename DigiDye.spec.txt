@@ -1,0 +1,90 @@
+# -*- mode: python ; coding: utf-8 -*-
+
+import os
+import sys
+from PyInstaller.building.api import PYZ, EXE, COLLECT
+from PyInstaller.building.build_main import Analysis
+from PyInstaller.building.datastruct import Tree
+
+block_cipher = None
+
+# Đường dẫn đến thư mục hiện tại
+current_dir = os.path.dirname(os.path.abspath('__file__'))
+
+# Xác định đường dẫn icon
+icon_path = os.path.join(current_dir, 'attached_assets', 'icon.png')
+
+# Chuẩn bị các file data để đóng gói
+assets_dir = os.path.join(current_dir, 'attached_assets')
+samples_dir = os.path.join(current_dir, 'samples')
+
+datas = [
+    (assets_dir, 'attached_assets'),
+    (samples_dir, 'samples'),
+]
+
+a = Analysis(
+    [os.path.join(current_dir, 'run_app.py')],
+    pathex=[current_dir],
+    binaries=[],
+    datas=datas,
+    hiddenimports=[
+        'numpy', 'PIL', 'PIL.Image', 'PIL._imagingtk', 'PIL._tkinter_finder',
+        'sklearn', 'sklearn.cluster', 'scipy', 'scipy.spatial'
+    ],
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    win_no_prefer_redirects=False,
+    win_private_assemblies=False,
+    cipher=block_cipher,
+    noarchive=False,
+)
+
+pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    [],
+    exclude_binaries=True,
+    name='DigiDye',
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=True,
+    console=False,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+    icon=icon_path,
+)
+
+coll = COLLECT(
+    exe,
+    a.binaries,
+    a.zipfiles,
+    a.datas,
+    strip=False,
+    upx=True,
+    upx_exclude=[],
+    name='DigiDye',
+)
+
+# Nếu là macOS, tạo thêm bundle
+if sys.platform == 'darwin':
+    from PyInstaller.building.api import BUNDLE
+    app = BUNDLE(
+        coll,
+        name='DigiDye.app',
+        icon=icon_path,
+        bundle_identifier=None,
+        info_plist={
+            'CFBundleShortVersionString': '1.0.0',
+            'CFBundleName': 'DigiDye',
+            'NSHighResolutionCapable': True,
+        },
+    )

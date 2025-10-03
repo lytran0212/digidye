@@ -1,0 +1,5 @@
+<RCC>
+  <qresource prefix="newPrefix">
+    <file>buck.png</file>
+  </qresource>
+</RCC>
